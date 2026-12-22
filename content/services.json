@@ -3,8 +3,6 @@
   "description": "Live sound engineering, mixing and mastering, broadcast and livestream audio, post-production, sound system rental and audio consultancy.",
   "headline": "Audio for the stage, the studio and the screen.",
   "intro": "Each service below can be booked on its own or combined into one production.",
-  "cta_heading": "Not sure which service fits?",
-  "cta_message": "Hello UniqSonics Audio Consult, I am not sure which service I need. Can we talk?",
   "items": [
     {
       "name": "Live sound engineering",
@@ -29,7 +27,7 @@
       "description": "Send stems or a full session. You get a mix that translates from earbuds to club systems, and a master prepared for the platforms you are releasing on.",
       "good_for": [
         "Singles, EPs and albums",
-        "Gospel, afrobeats, highlife and hip hop",
+        "Gospel, afrobeats and highlife",
         "Podcasts and spoken word",
         "Re-masters of older releases"
       ],
@@ -56,57 +54,8 @@
         "Remote guest audio",
         "Level and loudness monitoring"
       ]
-    },
-    {
-      "name": "Post-production",
-      "summary": "Dialogue, sound design and final mix for video, film and advertising.",
-      "description": "Dialogue is cleaned and edited first, then effects and music are placed around it. The final mix is delivered in the format your editor or broadcaster asks for.",
-      "good_for": [
-        "Short films and documentaries",
-        "Adverts and brand video",
-        "Voice-over and narration",
-        "Music videos"
-      ],
-      "includes": [
-        "Dialogue editing and noise reduction",
-        "Voice-over recording and cleanup",
-        "Sound effects and foley",
-        "Final mix and format delivery"
-      ]
-    },
-    {
-      "name": "Sound system rental and event audio production",
-      "summary": "PA systems, microphones and mixing, supplied and operated for your event.",
-      "description": "The system is sized to the venue and the crowd, set up before the event, run by an engineer and packed down after. One contact handles audio from quote to pack-down.",
-      "good_for": [
-        "Outdoor concerts and festivals",
-        "Weddings and funerals",
-        "Church programmes and crusades",
-        "Launches, rallies and corporate events"
-      ],
-      "includes": [
-        "PA systems matched to the venue",
-        "Wired and wireless microphones",
-        "Stage monitors and mixing desk",
-        "Setup, operation and pack-down"
-      ]
-    },
-    {
-      "name": "Audio consultancy and technical direction",
-      "summary": "Advice and planning for venues, churches, studios and productions.",
-      "description": "Get an independent view before you spend. Existing rooms are assessed, new systems are specified, and productions receive a technical plan their crew can follow.",
-      "good_for": [
-        "Churches and halls planning an upgrade",
-        "Studios and content spaces",
-        "Event companies and promoters",
-        "Productions needing a technical rider"
-      ],
-      "includes": [
-        "Venue and system assessment",
-        "System design and equipment advice",
-        "Technical riders and stage plots",
-        "Crew briefing and training"
-      ]
     }
-  ]
+  ],
+  "cta_heading": "Not sure which service fits?",
+  "cta_message": "Hello UniqSonics Audio Consult, I am not sure which service I need. Can we talk?"
 }
