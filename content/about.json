@@ -1,0 +1,41 @@
+{
+  "title": "About | UniqSonics Audio Consult",
+  "description": "The engineer and approach behind UniqSonics Audio Consult: live sound, studio work, broadcast audio and consultancy in Ghana.",
+  "headline": "Engineering that serves the room and the record.",
+  "intro": "UniqSonics Audio Consult is a Ghana-based audio production and sound consultancy. The work moves between stage, studio and stream, and the standards stay the same in all three.",
+  "story_heading": "Where the work comes from",
+  "story": [
+    "Good sound is mostly preparation. It is a patch list that matches the stage, a system that is tuned before anyone walks on, and a mix that follows what the music or the speaker needs.",
+    "That thinking came from live rooms and studio sessions, and it carries across everything on the services page. A livestream is mixed like a record. A record is finished with the live audience in mind. A system install starts from how the room will be used.",
+    "UniqSonics works with artists, churches, event companies, producers and broadcasters who care how it sounds and want a clear person to deal with."
+  ],
+  "expect_heading": "What clients can expect",
+  "expect": [
+    {
+      "title": "Clear quotes",
+      "text": "Equipment, crew, hours and delivery are listed before you commit, so there are no surprises on the day."
+    },
+    {
+      "title": "Early arrival",
+      "text": "Setup and checks are finished before the audience or the client arrives."
+    },
+    {
+      "title": "Plain language",
+      "text": "Technical decisions are explained in terms of what you will hear, so you can make the call."
+    },
+    {
+      "title": "Written handover",
+      "text": "Settings, files and recommendations are sent after the job, ready for next time."
+    }
+  ],
+  "fit_heading": "Where it works best",
+  "fit": [
+    "Concerts, festivals and tours",
+    "Churches, crusades and conferences",
+    "Studio releases and podcast production",
+    "Livestreams, radio and television",
+    "Venues planning a new sound system"
+  ],
+  "cta_heading": "Have a project in mind?",
+  "cta_message": "Hello UniqSonics Audio Consult, I would like to talk about a project."
+}

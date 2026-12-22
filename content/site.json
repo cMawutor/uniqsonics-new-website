@@ -1,0 +1,23 @@
+{
+  "business": {
+    "name": "UniqSonics",
+    "suffix": "Audio Consult",
+    "full_name": "UniqSonics Audio Consult",
+    "country": "Ghana",
+    "footer_blurb": "Live sound, mixing and mastering, broadcast audio, post-production, system rental and technical direction.",
+    "year": "2026",
+    "logo_mark": "assets/images/logo-mark.png"
+  },
+  "contact": {
+    "whatsapp": "233530965919",
+    "whatsapp_second": "233506179602",
+    "email": "bookuniqsonics@gmail.com",
+    "default_message": "Hello UniqSonics Audio Consult, I would like to make an enquiry."
+  },
+  "socials": {
+    "instagram": "https://www.instagram.com/chris_audioeng/",
+    "youtube": "https://youtube.com/",
+    "tiktok": "https://tiktok.com/",
+    "facebook": "https://facebook.com/"
+  }
+}

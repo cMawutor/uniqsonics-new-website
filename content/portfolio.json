@@ -1,0 +1,100 @@
+{
+  "title": "Portfolio | UniqSonics Audio Consult",
+  "description": "Selected live, studio, broadcast, post-production, rental and consultancy projects from UniqSonics Audio Consult.",
+  "headline": "Selected projects",
+  "intro": "Live stages, finished records, streams and installs. Filter by the kind of work you need.",
+  "cta_heading": "Want your project in this list?",
+  "cta_message": "Hello UniqSonics Audio Consult, I saw your portfolio and would like to start a project.",
+  "categories": [
+    {
+      "id": "live",
+      "label": "Live sound"
+    },
+    {
+      "id": "studio",
+      "label": "Mixing and mastering"
+    },
+    {
+      "id": "broadcast",
+      "label": "Broadcast"
+    },
+    {
+      "id": "post",
+      "label": "Post-production"
+    },
+    {
+      "id": "events",
+      "label": "Events and rental"
+    },
+    {
+      "id": "consult",
+      "label": "Consultancy"
+    }
+  ],
+  "projects": [
+    {
+      "category": "live",
+      "title": "Festival main stage",
+      "role": "FOH and monitor mixing",
+      "note": "Headline set and three support acts on one system, with a changeover plan agreed ahead of the day.",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "category": "studio",
+      "title": "Gospel album",
+      "role": "Mixing and mastering",
+      "note": "Choir, band and lead vocals mixed from multitrack and mastered for streaming.",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "category": "broadcast",
+      "title": "Conference livestream",
+      "role": "Broadcast audio",
+      "note": "A separate stream mix from the room mix, with remote speakers brought in cleanly.",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "category": "post",
+      "title": "Short film",
+      "role": "Dialogue edit and final mix",
+      "note": "On-location dialogue cleaned, effects and score placed around it, delivered to the editor’s spec.",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "category": "events",
+      "title": "Outdoor concert",
+      "role": "System rental and production",
+      "note": "PA, monitors and mics supplied and run for an open-air audience.",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "category": "studio",
+      "title": "Single release",
+      "role": "Mixing and mastering",
+      "note": "Vocal and drum production polished for release, with instrumental and clean versions.",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "category": "live",
+      "title": "Weekly church service",
+      "role": "FOH and monitor mixing",
+      "note": "A repeatable mix setup so the service sounds consistent from week to week.",
+      "image": "",
+      "image_alt": ""
+    },
+    {
+      "category": "consult",
+      "title": "Venue assessment",
+      "role": "Audio consultancy",
+      "note": "Room measured, problems ranked and an upgrade plan written for the committee.",
+      "image": "",
+      "image_alt": ""
+    }
+  ]
+}
