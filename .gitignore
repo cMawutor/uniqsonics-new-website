@@ -1,0 +1,4 @@
+# Not uploaded to GitHub: the website is rebuilt automatically, and backups stay on your computer.
+public/
+backups/
+.DS_Store

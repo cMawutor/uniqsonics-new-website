@@ -1,0 +1,163 @@
+# Editor settings for Pages CMS (https://pagescms.org). Not part of the website itself.
+# This file tells the editor which boxes to show. Change it only if you add new kinds of content.
+
+media:
+  input: assets/images
+  output: assets/images
+
+content:
+  - name: site
+    label: Contact details and social links
+    type: file
+    path: content/site.json
+    fields:
+      - name: business
+        label: Business name
+        type: object
+        fields:
+          - { name: name, label: Short name (top of every page), type: string }
+          - { name: suffix, label: Line under the name, type: string }
+          - { name: logo_mark, label: Logo symbol shown beside the name (transparent PNG), type: image }
+          - { name: full_name, label: Full business name, type: string }
+          - { name: country, label: Country, type: string }
+          - { name: footer_blurb, label: Footer description, type: text }
+          - { name: year, label: Copyright year, type: string }
+      - name: contact
+        label: Contact
+        type: object
+        fields:
+          - { name: whatsapp, label: Main WhatsApp number (digits only, with country code e.g. 233241234567), type: string }
+          - { name: whatsapp_second, label: Second WhatsApp number (optional, shown on the Contact page), type: string }
+          - { name: email, label: Email address, type: string }
+          - { name: default_message, label: Default WhatsApp message, type: text }
+      - name: socials
+        label: Social media links (paste the full link to your page)
+        type: object
+        fields:
+          - { name: instagram, label: Instagram, type: string }
+          - { name: youtube, label: YouTube, type: string }
+          - { name: tiktok, label: TikTok, type: string }
+          - { name: facebook, label: Facebook, type: string }
+
+  - name: home
+    label: Home page
+    type: file
+    path: content/home.json
+    fields:
+      - { name: title, label: Browser tab and Google title, type: string }
+      - { name: description, label: Google description, type: text }
+      - { name: headline_before, label: Headline - start, type: string }
+      - { name: headline_highlight, label: Headline - highlighted words (gold wavy underline), type: string }
+      - { name: headline_after, label: Headline - end, type: string }
+      - { name: intro, label: Intro sentence under the headline, type: text }
+      - { name: button, label: Main button text, type: string }
+      - { name: button_message, label: Message sent when the main button is used, type: text }
+      - { name: services_heading, label: Services section heading, type: string }
+      - { name: services_intro, label: Services section intro, type: text }
+      - { name: process_heading, label: How-it-works heading, type: string }
+      - name: process
+        label: How-it-works steps
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Step name, type: string }
+          - { name: text, label: Step description, type: text }
+      - { name: work_heading, label: Recent work heading, type: string }
+      - { name: work_intro, label: Recent work intro, type: text }
+      - { name: cta_heading, label: Bottom call-to-action heading, type: string }
+      - { name: cta_message, label: Message sent from the bottom button, type: text }
+
+  - name: about
+    label: About page
+    type: file
+    path: content/about.json
+    fields:
+      - { name: title, label: Browser tab and Google title, type: string }
+      - { name: description, label: Google description, type: text }
+      - { name: headline, label: Page headline, type: string }
+      - { name: intro, label: Intro, type: text }
+      - { name: story_heading, label: Story heading, type: string }
+      - { name: story, label: Story paragraphs, type: text, list: true }
+      - { name: expect_heading, label: What-to-expect heading, type: string }
+      - name: expect
+        label: What clients can expect
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Description, type: text }
+      - { name: fit_heading, label: Where-it-works-best heading, type: string }
+      - { name: fit, label: Where it works best (one item per line), type: string, list: true }
+      - { name: cta_heading, label: Bottom call-to-action heading, type: string }
+      - { name: cta_message, label: Message sent from the bottom button, type: text }
+
+  - name: services
+    label: Services
+    type: file
+    path: content/services.json
+    fields:
+      - { name: title, label: Browser tab and Google title, type: string }
+      - { name: description, label: Google description, type: text }
+      - { name: headline, label: Page headline, type: string }
+      - { name: intro, label: Intro, type: text }
+      - name: items
+        label: Your services
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Service name, type: string }
+          - { name: summary, label: One-line summary, type: text }
+          - { name: description, label: Full description, type: text }
+          - { name: good_for, label: Good for (one item per line), type: string, list: true }
+          - { name: includes, label: Includes (one item per line), type: string, list: true }
+      - { name: cta_heading, label: Bottom call-to-action heading, type: string }
+      - { name: cta_message, label: Message sent from the bottom button, type: text }
+
+  - name: portfolio
+    label: Portfolio and projects
+    type: file
+    path: content/portfolio.json
+    fields:
+      - { name: title, label: Browser tab and Google title, type: string }
+      - { name: description, label: Google description, type: text }
+      - { name: headline, label: Page headline, type: string }
+      - { name: intro, label: Intro, type: text }
+      - name: projects
+        label: Projects (the first three also appear on the Home page)
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Project title, type: string }
+          - { name: role, label: What you did, type: string }
+          - name: category
+            label: Type of work
+            type: select
+            values:
+              - { value: live, label: Live sound }
+              - { value: studio, label: Mixing and mastering }
+              - { value: broadcast, label: Broadcast }
+              - { value: post, label: Post-production }
+              - { value: events, label: Events and rental }
+              - { value: consult, label: Consultancy }
+          - { name: note, label: Short description, type: text }
+          - { name: image, label: Photo (leave empty to show waveform art), type: image }
+          - { name: image_alt, label: Photo description for screen readers, type: string }
+      - name: categories
+        label: Filter buttons (advanced, normally leave as is)
+        type: object
+        list: true
+        fields:
+          - { name: id, label: Code name, type: string }
+          - { name: label, label: Button text, type: string }
+      - { name: cta_heading, label: Bottom call-to-action heading, type: string }
+      - { name: cta_message, label: Message sent from the bottom button, type: text }
+
+  - name: contact-page
+    label: Contact page
+    type: file
+    path: content/contact-page.json
+    fields:
+      - { name: title, label: Browser tab and Google title, type: string }
+      - { name: description, label: Google description, type: text }
+      - { name: headline, label: Page headline, type: string }
+      - { name: intro, label: Intro, type: text }
