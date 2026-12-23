@@ -188,10 +188,21 @@ def dl(pairs):
     return "".join(f"<div><dt>{e(x['title'])}</dt><dd>{e(x['text'])}</dd></div>" for x in pairs)
 
 
+def youtube_id(url):
+    m = re.search(r"(?:youtu\.be/|youtube\.com/(?:watch\?(?:[^#]*&)?v=|live/|shorts/|embed/))([A-Za-z0-9_-]{11})", url or "")
+    return m.group(1) if m else ""
+
+
 def work_card(w):
-    if w.get("image"):
+    vid = youtube_id(w.get("video"))
+    if vid:
+        thumb = w.get("image", "").lstrip("/") or f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"
+        art = (f'<a class="play" href="https://www.youtube.com/watch?v={vid}" data-video="{vid}" target="_blank" rel="noopener" '
+               f'aria-label="Play video: {a(w["title"])}"><img src="{a(thumb)}" alt="" width="1600" height="900" loading="lazy">'
+               '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></a>')
+    elif w.get("image"):
         alt = a(w.get("image_alt") or w["title"])
-        art = f'<img src="{a(w["image"].lstrip("/"))}" alt="{alt}" width="1600" height="700" loading="lazy">'
+        art = f'<img src="{a(w["image"].lstrip("/"))}" alt="{alt}" width="1600" height="900" loading="lazy">'
     else:
         art = f'<svg class="wave" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" data-seed="{w.get("seed", 1)}" data-bars="70"></svg>'
     return (f'<article class="work reveal" data-cat="{a(w["category"])}"><div class="art">{art}</div>'
@@ -355,7 +366,8 @@ def pg_portfolio():
     h = head(p["title"], p["description"]) + header("portfolio.html")
     chips = "\n".join(
         f'<button class="chip" type="button" data-filter="{a(k)}" aria-pressed="{"true" if k == "all" else "false"}">{e(l)}</button>'
-        for k, l in [("all", "All")] + [(c["id"], c["label"]) for c in S["project_categories"]])
+        for k, l in [("all", "All")] + [(c["id"], c["label"]) for c in S["project_categories"]
+                                  if any(w["category"] == c["id"] for w in S["projects"])])
     h += f'''<section class="page-hero">
 <div class="wrap">
 <h1 class="reveal">{e(p["headline"])}</h1>
@@ -507,7 +519,9 @@ if __name__ == "__main__":
         if v.rstrip("/").count("/") <= 2:
             warn.append(f"{k} link is the platform homepage, not your profile.")
     for w in S["projects"]:
-        if not w.get("image"):
+        if w.get("video") and not youtube_id(w["video"]):
+            warn.append(f"Project '{w['title']}' has a video link that is not a YouTube video.")
+        if not w.get("image") and not youtube_id(w.get("video")):
             warn.append(f"Project '{w['title']}' has no photo yet (shows waveform art).")
     if warn:
         print("\nStill to do:")

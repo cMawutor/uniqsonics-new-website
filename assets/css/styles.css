@@ -264,7 +264,7 @@ dl.method dd { margin: var(--s-3) 0 0; color: var(--text-muted); max-width: 60ch
 @media (min-width: 700px) and (max-width: 999px) { .work-grid > .work:nth-child(3):last-child { grid-column: 1 / -1; } }
 .work { display: flex; flex-direction: column; }
 .work[hidden] { display: none; }
-.work .art { aspect-ratio: 16 / 7; background: var(--charcoal-2); overflow: hidden; position: relative; }
+.work .art { aspect-ratio: 16 / 9; background: var(--charcoal-2); overflow: hidden; position: relative; }
 .work .art::after { content: ""; position: absolute; inset: 0; border: 1px solid rgba(241, 240, 237, 0.12); pointer-events: none; transition: border-color 0.4s var(--ease); }
 .work:hover .art::after { border-color: var(--gold); }
 .work .art img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
@@ -273,6 +273,16 @@ dl.method dd { margin: var(--s-3) 0 0; color: var(--text-muted); max-width: 60ch
 .work .body { padding-top: var(--s-5); display: grid; gap: var(--s-2); align-content: start; }
 .work .role { color: var(--gold); font-size: 0.9375rem; }
 .work p { color: var(--text-muted); }
+
+.work .art iframe { width: 100%; height: 100%; border: 0; display: block; }
+.work .art .play { display: block; width: 100%; height: 100%; position: relative; }
+.work .play > svg {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 60px; height: 60px; padding: 17px;
+  border-radius: 50%; border: 1px solid var(--gold); background: rgba(23, 25, 29, 0.82); fill: var(--ivory);
+  transition: background-color 0.3s var(--ease), fill 0.3s var(--ease);
+}
+.work .play:hover > svg, .work .play:focus-visible > svg { background: var(--gold); fill: var(--charcoal); }
+.work .play:focus-visible { outline-offset: -3px; }
 
 /* ---------- portfolio filters ---------- */
 .filters { display: flex; flex-wrap: wrap; gap: 0 var(--s-6); margin-bottom: var(--s-6); border-bottom: 1px solid var(--line); }

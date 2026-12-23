@@ -96,6 +96,28 @@ if (reduce || !("IntersectionObserver" in window)) {
   revealEls.forEach((el) => io.observe(el));
 }
 
+/* Video previews: load YouTube only when pressed, and play one at a time */
+let playing = null;
+function stopVideo() {
+  if (playing) { playing.frame.replaceWith(playing.link); playing = null; }
+}
+document.querySelectorAll("a.play[data-video]").forEach((link) => {
+  link.addEventListener("click", (e) => {
+    if (location.protocol === "file:" || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    stopVideo();
+    const frame = document.createElement("iframe");
+    frame.src = "https://www.youtube-nocookie.com/embed/" + link.dataset.video + "?autoplay=1&playsinline=1&rel=0";
+    frame.title = link.getAttribute("aria-label");
+    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    link.replaceWith(frame);
+    frame.focus();
+    playing = { frame, link };
+  });
+});
+
 /* Portfolio filter */
 const filters = document.querySelectorAll(".chip[data-filter]");
 if (filters.length) {
@@ -103,6 +125,7 @@ if (filters.length) {
   const count = document.getElementById("filter-status");
   filters.forEach((btn) => btn.addEventListener("click", () => {
     const f = btn.dataset.filter;
+    stopVideo();
     filters.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
     let n = 0;
     cards.forEach((c) => {

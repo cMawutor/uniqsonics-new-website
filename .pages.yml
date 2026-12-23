@@ -142,7 +142,8 @@ content:
               - { value: events, label: Events and rental }
               - { value: consult, label: Consultancy }
           - { name: note, label: Short description, type: text }
-          - { name: image, label: Photo (leave empty to show waveform art), type: image }
+          - { name: video, label: "YouTube link (optional, shows a video preview)", type: string }
+          - { name: image, label: "Photo (with a video link, replaces the preview picture)", type: image }
           - { name: image_alt, label: Photo description for screen readers, type: string }
       - name: categories
         label: Filter buttons (advanced, normally leave as is)

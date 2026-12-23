@@ -33,66 +33,47 @@
   ],
   "projects": [
     {
-      "category": "live",
-      "title": "Festival main stage",
-      "role": "FOH and monitor mixing",
-      "note": "Headline set and three support acts on one system, with a changeover plan agreed ahead of the day.",
+      "category": "studio",
+      "title": "Prince Kissi ft. MOG Music: Guan Hwe Fo",
+      "role": "Mixing and mastering",
+      "note": "Mixed and mastered by UniqSonics.",
+      "video": "https://youtu.be/HdeVZRzOwLM",
       "image": "",
       "image_alt": ""
     },
     {
       "category": "studio",
-      "title": "Gospel album",
+      "title": "Kwame Gyan: Beautiful One",
       "role": "Mixing and mastering",
-      "note": "Choir, band and lead vocals mixed from multitrack and mastered for streaming.",
-      "image": "",
-      "image_alt": ""
-    },
-    {
-      "category": "broadcast",
-      "title": "Conference livestream",
-      "role": "Broadcast audio",
-      "note": "A separate stream mix from the room mix, with remote speakers brought in cleanly.",
+      "note": "Mixed and mastered by UniqSonics.",
+      "video": "https://youtu.be/WXEg4kw8KtI",
       "image": "",
       "image_alt": ""
     },
     {
       "category": "post",
-      "title": "Vocal and instrumental overdubs",
-      "role": "Additional instrument playing",
-      "note": "Extra vocal and instrumental parts recorded onto an existing production.",
+      "title": "Emmanuel Moore: The Real Me Yearn For",
+      "role": "Mixing, mastering and full post-production",
+      "note": "Full post-production, including vocal and instrumental overdubs and additional instrument playing.",
+      "video": "",
       "image": "",
       "image_alt": ""
     },
     {
-      "category": "events",
-      "title": "Outdoor concert",
-      "role": "System rental and production",
-      "note": "PA, monitors and mics supplied and run for an open-air audience.",
+      "category": "broadcast",
+      "title": "Church service",
+      "role": "Broadcast mix",
+      "note": "Broadcast mix for a church service.",
+      "video": "https://www.youtube.com/live/WRb9yk142uc",
       "image": "",
       "image_alt": ""
     },
     {
-      "category": "studio",
-      "title": "Single release",
-      "role": "Mixing and mastering",
-      "note": "Vocal and drum production polished for release, with instrumental and clean versions.",
-      "image": "",
-      "image_alt": ""
-    },
-    {
-      "category": "live",
-      "title": "Weekly church service",
-      "role": "FOH and monitor mixing",
-      "note": "A repeatable mix setup so the service sounds consistent from week to week.",
-      "image": "",
-      "image_alt": ""
-    },
-    {
-      "category": "consult",
-      "title": "Venue assessment",
-      "role": "Audio consultancy",
-      "note": "Room measured, problems ranked and an upgrade plan written for the committee.",
+      "category": "broadcast",
+      "title": "Music concert",
+      "role": "Broadcast mix",
+      "note": "Broadcast mix for a music concert.",
+      "video": "https://www.youtube.com/live/2PaB0UbyHz8",
       "image": "",
       "image_alt": ""
     }
