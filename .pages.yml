@@ -51,7 +51,9 @@ content:
       - { name: headline_after, label: Headline - end, type: string }
       - { name: intro, label: Intro sentence under the headline, type: text }
       - { name: button, label: Main button text, type: string }
-      - { name: button_message, label: Message sent when the main button is used, type: text }
+      - { name: button_secondary, label: Second button text (opens the Portfolio page), type: string }
+      - { name: hero_image, label: "Main photo behind the headline (wide, about 2400 x 1500, under 500 KB)", type: image }
+      - { name: hero_image_alt, label: Main photo description for screen readers, type: string }
       - { name: services_heading, label: Services section heading, type: string }
       - { name: services_intro, label: Services section intro, type: text }
       - { name: process_heading, label: How-it-works heading, type: string }

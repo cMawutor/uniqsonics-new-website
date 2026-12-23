@@ -52,7 +52,7 @@ B, C, SO = S["business"], S["contact"], S["socials"]
 e = lambda t: escape(str(t), quote=False)   # text
 a = lambda t: escape(str(t), quote=True)    # attribute
 
-FAV = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E0F11'/%3E%3Cpath d='M8 12v8M13 8v16M18 11v10M23 14v4' stroke='%23C9A24B' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E"
+FAV = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317191D'/%3E%3Cpath d='M8 12v8M13 8v16M18 11v10M23 14v4' stroke='%23B99A68' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E"
 WA_IC = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8L4 20z"/></svg>'
 ARROW = '<span aria-hidden="true">→</span>'
 NAV = [("index.html", "Home"), ("about.html", "About"), ("services.html", "Services"),
@@ -77,7 +77,7 @@ MARK_W = max(1, round(_mw * MARK_H / _mh))
 HAS_FAVICON = os.path.exists(os.path.join(ROOT, "assets", "images", "favicon.png"))
 FAV_LINKS = ('<link rel="icon" type="image/png" href="assets/images/favicon.png">\n'
              '<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">'
-             if HAS_FAVICON else f'{FAV_LINKS}')
+             if HAS_FAVICON else f'<link rel="icon" href="{FAV}">')
 
 
 def head(title, desc, extra=""):
@@ -88,18 +88,18 @@ def head(title, desc, extra=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 {extra}<meta name="description" content="{a(desc)}">
-<meta name="theme-color" content="#0E0F11">
+<meta name="theme-color" content="#17191D">
 <meta property="og:title" content="{a(title)}">
 <meta property="og:description" content="{a(desc)}">
 <meta property="og:type" content="website">
 <!-- Share image is ready at assets/images/share.png. Once you have a domain add:
      <meta property="og:image" content="https://YOURDOMAIN/assets/images/share.png"> -->
-<link rel="icon" href="{FAV}">
+{FAV_LINKS}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Fonts: for best speed, download Big Shoulders Display (800) and Figtree (400, 600), self-host them
+<!-- Fonts: for best speed, download Cormorant Garamond (500, 600) and Figtree (400, 600), self-host them
      with @font-face and font-display: swap, and delete this link. -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Figtree:wght@400;600&display=swap">
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
@@ -208,17 +208,23 @@ def headline(p):
 def pg_home():
     p = S["home"]
     h = head(p["title"], p["description"]) + header("index.html")
+    img = p.get("hero_image", "").strip()
+    if img:
+        src = img if img.startswith("http") else img.lstrip("/")
+        media = (f'<div class="hero-media"><img src="{a(src)}" alt="{a(p.get("hero_image_alt", ""))}" '
+                 'fetchpriority="high" onerror="this.remove()"></div>')
+    else:
+        media = ('<div class="hero-media hero-wave" aria-hidden="true"><svg class="wave" viewBox="0 0 1000 100" '
+                 'preserveAspectRatio="none" data-seed="7" data-bars="96" data-playhead="64"></svg></div>')
     h += f'''<section class="hero">
-<div class="wrap">
-<h1 class="reveal">{headline(p)}</h1>
-<p class="lede reveal">{e(p["intro"])}</p>
-<div class="actions reveal">
-<a class="btn btn-primary" data-wa="{a(p["button_message"])}" href="https://wa.me/">{WA_IC}{e(p["button"])}</a>
-<a class="link-arrow" href="services.html">See services {ARROW}</a>
+{media}
+<div class="wrap hero-content">
+<h1>{headline(p)}</h1>
+<p class="lede">{e(p["intro"])}</p>
+<div class="actions">
+<a class="btn btn-primary" href="contact.html">{e(p["button"])}</a>
+<a class="btn btn-secondary" href="portfolio.html">{e(p.get("button_secondary", "Explore Our Work"))}</a>
 </div>
-</div>
-<div class="wrap hero-wave" aria-hidden="true">
-<svg class="wave" viewBox="0 0 1000 100" preserveAspectRatio="none" data-seed="7" data-bars="96" data-playhead="64"></svg>
 </div>
 </section>
 

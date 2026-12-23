@@ -43,6 +43,14 @@ if (toggle && nav) {
   });
 }
 
+/* Hairline under the header once the page has scrolled */
+const header = document.querySelector(".site-header");
+if (header) {
+  const mark = () => header.classList.toggle("scrolled", window.scrollY > 8);
+  window.addEventListener("scroll", mark, { passive: true });
+  mark();
+}
+
 /* Waveform art: flat bars, deterministic per seed */
 function rng(seed) {
   let a = seed >>> 0;
