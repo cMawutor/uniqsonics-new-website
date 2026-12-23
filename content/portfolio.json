@@ -3,8 +3,38 @@
   "description": "Selected live, studio, broadcast, post-production, rental and consultancy projects from UniqSonics Audio Consult.",
   "headline": "Selected projects",
   "intro": "Live stages, finished records, streams and installs. Filter by the kind of work you need.",
-  "cta_heading": "Want your project in this list?",
-  "cta_message": "Hello UniqSonics Audio Consult, I saw your portfolio and would like to start a project.",
+  "projects": [
+    {
+      "title": "Prince Kissi ft. MOG Music: Guan Hwe Fo",
+      "role": "Mixing and mastering",
+      "note": "Mixed and mastered by UniqSonics.",
+      "video": "https://youtu.be/HdeVZRzOwLM"
+    },
+    {
+      "title": "Kwame Gyan: Beautiful One",
+      "role": "Mixing and mastering",
+      "note": "Mixed and mastered by UniqSonics.",
+      "video": "https://youtu.be/WXEg4kw8KtI"
+    },
+    {
+      "title": "Emmanuel Moore - The Real Me Yearn For",
+      "role": "Mixing, mastering and full post-production",
+      "note": "Full post-production, including vocal and instrumental overdubs and additional instrument playing.",
+      "video": "https://youtu.be/TJimJmkGiFw?si=yWfMRKQDEY1JynMO"
+    },
+    {
+      "title": "Church service",
+      "role": "Broadcast mix",
+      "note": "Broadcast mix for a church service.",
+      "video": "https://www.youtube.com/live/WRb9yk142uc"
+    },
+    {
+      "title": "Music concert",
+      "role": "Broadcast mix",
+      "note": "Broadcast mix for a music concert.",
+      "video": "https://www.youtube.com/live/2PaB0UbyHz8"
+    }
+  ],
   "categories": [
     {
       "id": "live",
@@ -31,51 +61,6 @@
       "label": "Consultancy"
     }
   ],
-  "projects": [
-    {
-      "category": "studio",
-      "title": "Prince Kissi ft. MOG Music: Guan Hwe Fo",
-      "role": "Mixing and mastering",
-      "note": "Mixed and mastered by UniqSonics.",
-      "video": "https://youtu.be/HdeVZRzOwLM",
-      "image": "",
-      "image_alt": ""
-    },
-    {
-      "category": "studio",
-      "title": "Kwame Gyan: Beautiful One",
-      "role": "Mixing and mastering",
-      "note": "Mixed and mastered by UniqSonics.",
-      "video": "https://youtu.be/WXEg4kw8KtI",
-      "image": "",
-      "image_alt": ""
-    },
-    {
-      "category": "post",
-      "title": "Emmanuel Moore: The Real Me Yearn For",
-      "role": "Mixing, mastering and full post-production",
-      "note": "Full post-production, including vocal and instrumental overdubs and additional instrument playing.",
-      "video": "",
-      "image": "",
-      "image_alt": ""
-    },
-    {
-      "category": "broadcast",
-      "title": "Church service",
-      "role": "Broadcast mix",
-      "note": "Broadcast mix for a church service.",
-      "video": "https://www.youtube.com/live/WRb9yk142uc",
-      "image": "",
-      "image_alt": ""
-    },
-    {
-      "category": "broadcast",
-      "title": "Music concert",
-      "role": "Broadcast mix",
-      "note": "Broadcast mix for a music concert.",
-      "video": "https://www.youtube.com/live/2PaB0UbyHz8",
-      "image": "",
-      "image_alt": ""
-    }
-  ]
+  "cta_heading": "Want your project in this list?",
+  "cta_message": "Hello UniqSonics Audio Consult, I saw your portfolio and would like to start a project."
 }
