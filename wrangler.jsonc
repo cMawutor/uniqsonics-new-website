@@ -1,0 +1,10 @@
+// Cloudflare settings. tools/build.py writes the website into ./public.
+{
+  "name": "uniqsonics-new-website",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": { "directory": "./public", "not_found_handling": "404-page" },
+  // required by "wrangler preview"; empty means no separate preview settings
+  "previews": {}
+}
