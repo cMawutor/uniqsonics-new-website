@@ -26,7 +26,7 @@ quote marks only, then run `python3 tools/build.py` and open public/index.html t
 | Projects and portfolio      | content/portfolio.json      |
 | Contact page                | content/contact-page.json   |
 
-Photos: JPG or WebP, about 1600 x 700 pixels, under 300 KB each, saved in assets/images.
+Photos: JPG or WebP, about 1600 x 900 pixels, under 300 KB each, saved in assets/images.
 Project types: live, studio, broadcast, post, events, consult.
 
 ## Safety

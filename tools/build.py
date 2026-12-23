@@ -52,7 +52,7 @@ B, C, SO = S["business"], S["contact"], S["socials"]
 e = lambda t: escape(str(t), quote=False)   # text
 a = lambda t: escape(str(t), quote=True)    # attribute
 
-FAV = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E0F11'/%3E%3Cpath d='M8 12v8M13 8v16M18 11v10M23 14v4' stroke='%23C9A24B' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E"
+FAV = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317191D'/%3E%3Cpath d='M8 12v8M13 8v16M18 11v10M23 14v4' stroke='%23B99A68' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E"
 WA_IC = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8L4 20z"/></svg>'
 ARROW = '<span aria-hidden="true">→</span>'
 NAV = [("index.html", "Home"), ("about.html", "About"), ("services.html", "Services"),
@@ -77,7 +77,7 @@ MARK_W = max(1, round(_mw * MARK_H / _mh))
 HAS_FAVICON = os.path.exists(os.path.join(ROOT, "assets", "images", "favicon.png"))
 FAV_LINKS = ('<link rel="icon" type="image/png" href="assets/images/favicon.png">\n'
              '<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">'
-             if HAS_FAVICON else f'{FAV_LINKS}')
+             if HAS_FAVICON else f'<link rel="icon" href="{FAV}">')
 
 
 def head(title, desc, extra=""):
@@ -88,18 +88,18 @@ def head(title, desc, extra=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 {extra}<meta name="description" content="{a(desc)}">
-<meta name="theme-color" content="#0E0F11">
+<meta name="theme-color" content="#17191D">
 <meta property="og:title" content="{a(title)}">
 <meta property="og:description" content="{a(desc)}">
 <meta property="og:type" content="website">
 <!-- Share image is ready at assets/images/share.png. Once you have a domain add:
      <meta property="og:image" content="https://YOURDOMAIN/assets/images/share.png"> -->
-<link rel="icon" href="{FAV}">
+{FAV_LINKS}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Fonts: for best speed, download Big Shoulders Display (800) and Figtree (400, 600), self-host them
+<!-- Fonts: for best speed, download Cormorant Garamond (500, 600) and Figtree (400, 600), self-host them
      with @font-face and font-display: swap, and delete this link. -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Figtree:wght@400;600&display=swap">
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
@@ -188,10 +188,21 @@ def dl(pairs):
     return "".join(f"<div><dt>{e(x['title'])}</dt><dd>{e(x['text'])}</dd></div>" for x in pairs)
 
 
+def youtube_id(url):
+    m = re.search(r"(?:youtu\.be/|youtube\.com/(?:watch\?(?:[^#]*&)?v=|live/|shorts/|embed/))([A-Za-z0-9_-]{11})", url or "")
+    return m.group(1) if m else ""
+
+
 def work_card(w):
-    if w.get("image"):
+    vid = youtube_id(w.get("video"))
+    if vid:
+        thumb = w.get("image", "").lstrip("/") or f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"
+        art = (f'<a class="play" href="https://www.youtube.com/watch?v={vid}" data-video="{vid}" target="_blank" rel="noopener" '
+               f'aria-label="Play video: {a(w["title"])}"><img src="{a(thumb)}" alt="" width="1600" height="900" loading="lazy">'
+               '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></a>')
+    elif w.get("image"):
         alt = a(w.get("image_alt") or w["title"])
-        art = f'<img src="{a(w["image"].lstrip("/"))}" alt="{alt}" width="1600" height="700" loading="lazy">'
+        art = f'<img src="{a(w["image"].lstrip("/"))}" alt="{alt}" width="1600" height="900" loading="lazy">'
     else:
         art = f'<svg class="wave" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" data-seed="{w.get("seed", 1)}" data-bars="70"></svg>'
     return (f'<article class="work reveal" data-cat="{a(w["category"])}"><div class="art">{art}</div>'
@@ -208,17 +219,23 @@ def headline(p):
 def pg_home():
     p = S["home"]
     h = head(p["title"], p["description"]) + header("index.html")
+    img = p.get("hero_image", "").strip()
+    if img:
+        src = img if img.startswith("http") else img.lstrip("/")
+        media = (f'<div class="hero-media"><img src="{a(src)}" alt="{a(p.get("hero_image_alt", ""))}" '
+                 'fetchpriority="high" onerror="this.remove()"></div>')
+    else:
+        media = ('<div class="hero-media hero-wave" aria-hidden="true"><svg class="wave" viewBox="0 0 1000 100" '
+                 'preserveAspectRatio="none" data-seed="7" data-bars="96" data-playhead="64"></svg></div>')
     h += f'''<section class="hero">
-<div class="wrap">
-<h1 class="reveal">{headline(p)}</h1>
-<p class="lede reveal">{e(p["intro"])}</p>
-<div class="actions reveal">
-<a class="btn btn-primary" data-wa="{a(p["button_message"])}" href="https://wa.me/">{WA_IC}{e(p["button"])}</a>
-<a class="link-arrow" href="services.html">See services {ARROW}</a>
+{media}
+<div class="wrap hero-content">
+<h1>{headline(p)}</h1>
+<p class="lede">{e(p["intro"])}</p>
+<div class="actions">
+<a class="btn btn-primary" href="contact.html">{e(p["button"])}</a>
+<a class="btn btn-secondary" href="portfolio.html">{e(p.get("button_secondary", "Explore Our Work"))}</a>
 </div>
-</div>
-<div class="wrap hero-wave" aria-hidden="true">
-<svg class="wave" viewBox="0 0 1000 100" preserveAspectRatio="none" data-seed="7" data-bars="96" data-playhead="64"></svg>
 </div>
 </section>
 
@@ -349,7 +366,8 @@ def pg_portfolio():
     h = head(p["title"], p["description"]) + header("portfolio.html")
     chips = "\n".join(
         f'<button class="chip" type="button" data-filter="{a(k)}" aria-pressed="{"true" if k == "all" else "false"}">{e(l)}</button>'
-        for k, l in [("all", "All")] + [(c["id"], c["label"]) for c in S["project_categories"]])
+        for k, l in [("all", "All")] + [(c["id"], c["label"]) for c in S["project_categories"]
+                                  if any(w["category"] == c["id"] for w in S["projects"])])
     h += f'''<section class="page-hero">
 <div class="wrap">
 <h1 class="reveal">{e(p["headline"])}</h1>
@@ -501,7 +519,9 @@ if __name__ == "__main__":
         if v.rstrip("/").count("/") <= 2:
             warn.append(f"{k} link is the platform homepage, not your profile.")
     for w in S["projects"]:
-        if not w.get("image"):
+        if w.get("video") and not youtube_id(w["video"]):
+            warn.append(f"Project '{w['title']}' has a video link that is not a YouTube video.")
+        if not w.get("image") and not youtube_id(w.get("video")):
             warn.append(f"Project '{w['title']}' has no photo yet (shows waveform art).")
     if warn:
         print("\nStill to do:")
