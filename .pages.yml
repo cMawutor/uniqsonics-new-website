@@ -93,6 +93,24 @@ content:
       - { name: cta_heading, label: Bottom call-to-action heading, type: string }
       - { name: cta_message, label: Message sent from the bottom button, type: text }
 
+  - name: founder
+    label: Meet the Founder page
+    type: file
+    path: content/founder.json
+    fields:
+      - { name: title, label: Browser tab and Google title, type: string }
+      - { name: description, label: Google description, type: text }
+      - { name: headline, label: Page headline, type: string }
+      - { name: name, label: Your name, type: string }
+      - { name: role, label: Your title, type: string }
+      - { name: photo, label: "Portrait photo (upright, about 1200 x 1500)", type: image }
+      - { name: photo_alt, label: Portrait description for screen readers, type: string }
+      - { name: story, label: Profile paragraphs, type: text, list: true }
+      - { name: tagline, label: Closing line, type: text }
+      - { name: gallery, label: "More photos (optional)", type: image, list: true }
+      - { name: cta_heading, label: Bottom call-to-action heading, type: string }
+      - { name: cta_message, label: Message sent from the bottom button, type: text }
+
   - name: services
     label: Services
     type: file

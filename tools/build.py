@@ -36,6 +36,7 @@ S = {
     "portfolio": _portfolio, "projects": _portfolio["projects"],
     "project_categories": _portfolio["categories"],
     "contact_page": load("contact-page.json"),
+    "founder": load("founder.json"),
 }
 
 
@@ -55,7 +56,7 @@ a = lambda t: escape(str(t), quote=True)    # attribute
 FAV = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317191D'/%3E%3Cpath d='M8 12v8M13 8v16M18 11v10M23 14v4' stroke='%23B99A68' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E"
 WA_IC = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8L4 20z"/></svg>'
 ARROW = '<span aria-hidden="true">→</span>'
-NAV = [("index.html", "Home"), ("about.html", "About"), ("services.html", "Services"),
+NAV = [("index.html", "Home"), ("about.html", "About"), ("founder.html", "Founder"), ("services.html", "Services"),
        ("portfolio.html", "Portfolio"), ("contact.html", "Contact")]
 DEFAULT_MSG = a(C["default_message"])
 
@@ -326,6 +327,41 @@ def pg_about():
     return h + cta(p) + footer()
 
 
+def pg_founder():
+    p = S["founder"]
+    h = head(p["title"], p["description"]) + header("founder.html")
+    story = "\n".join(f"<p>{e(t)}</p>" for t in p["story"])
+    if p.get("photo"):
+        portrait = (f'<img src="{a(p["photo"].lstrip("/"))}" alt="{a(p.get("photo_alt") or p["name"])}" '
+                    'width="1200" height="1500">')
+    else:
+        mark = a(B.get("logo_mark", "").lstrip("/"))
+        portrait = f'<div class="empty"><img src="{mark}" alt="" width="{MARK_W}" height="{MARK_H}"><p>Portrait coming soon</p></div>'
+    h += f'''<section class="page-hero">
+<div class="wrap">
+<h1 class="reveal">{e(p["headline"])}</h1>
+</div>
+</section>
+
+<section class="section">
+<div class="wrap founder">
+<figure class="portrait reveal">{portrait}</figure>
+<div class="stack reveal">
+<h2>{e(p["name"])}</h2>
+<p class="role">{e(p["role"])}</p>
+{story}
+<p class="tagline">{e(p["tagline"])}</p>
+</div>
+</div>
+</section>
+'''
+    shots = [g for g in (p.get("gallery") or []) if g]
+    if shots:
+        imgs = "".join(f'<img src="{a(g.lstrip("/"))}" alt="{a(p["name"])} at work" width="1600" height="1067" loading="lazy">' for g in shots)
+        h += f'<section class="section alt"><div class="wrap gallery">{imgs}</div></section>\n'
+    return h + cta(p) + footer()
+
+
 def pg_services():
     p = S["services_page"]
     h = head(p["title"], p["description"]) + header("services.html")
@@ -496,7 +532,7 @@ def write_config():
         f.write("const CONFIG = " + json.dumps(cfg, ensure_ascii=False, indent=2) + ";\n")
 
 
-PAGES = {"index.html": pg_home, "about.html": pg_about, "services.html": pg_services,
+PAGES = {"index.html": pg_home, "about.html": pg_about, "founder.html": pg_founder, "services.html": pg_services,
          "portfolio.html": pg_portfolio, "contact.html": pg_contact, "404.html": pg_404}
 
 if __name__ == "__main__":

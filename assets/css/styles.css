@@ -155,7 +155,7 @@ p { margin: 0; text-wrap: pretty; max-width: 65ch; }
   background: transparent; color: var(--text); border: 1px solid var(--line);
   border-radius: var(--r-1); font: 600 0.9375rem var(--font-body); cursor: pointer;
 }
-@media (max-width: 899px) {
+@media (max-width: 1023px) {
   .bar { position: relative; min-height: 76px; }
   .js .nav-toggle { display: inline-flex; align-items: center; }
   .nav { flex-wrap: wrap; }
@@ -301,6 +301,17 @@ dl.method dd { margin: var(--s-3) 0 0; color: var(--text-muted); max-width: 60ch
 @media (min-width: 640px) { .cols { grid-template-columns: 1fr 1fr; } }
 .svc-row .actions { margin-top: var(--s-7); }
 .svc-row[id] { scroll-margin-top: 88px; }
+
+/* ---------- founder ---------- */
+.founder { display: grid; gap: var(--s-7); }
+@media (min-width: 900px) { .founder { grid-template-columns: 5fr 7fr; gap: var(--s-9); align-items: start; } .portrait { position: sticky; top: 120px; } }
+.portrait { margin: 0; width: 100%; max-width: 520px; aspect-ratio: 4 / 5; background: var(--charcoal-2); border: 1px solid var(--line); outline: 1px solid var(--gold); outline-offset: 10px; justify-self: center; }
+.portrait > img { width: 100%; height: 100%; object-fit: cover; }
+.portrait .empty { height: 100%; display: grid; place-content: center; justify-items: center; gap: var(--s-5); color: var(--text-muted); }
+.founder .role { color: var(--gold); }
+.founder .tagline { font-family: var(--font-display); font-size: var(--fs-xl); line-height: 1.35; padding-top: var(--s-6); border-top: 1px solid var(--line); }
+.gallery { display: grid; gap: var(--s-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.gallery img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 
 /* ---------- call to action ---------- */
 .cta { background: var(--charcoal-2); }
