@@ -206,8 +206,8 @@ def work_card(w):
         art = f'<img src="{a(w["image"].lstrip("/"))}" alt="{alt}" width="1600" height="900" loading="lazy">'
     else:
         art = f'<svg class="wave" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" data-seed="{w.get("seed", 1)}" data-bars="70"></svg>'
-    return (f'<article class="work reveal" data-cat="{a(w["category"])}"><div class="art">{art}</div>'
-            f'<div class="body"><h3>{e(w["title"])}</h3><p class="role">{e(w["role"])}</p><p>{e(w["note"])}</p></div></article>\n')
+    return (f'<article class="work reveal" data-cat="{a(w.get("category", ""))}"><div class="art">{art}</div>'
+            f'<div class="body"><h3>{e(w["title"])}</h3><p class="role">{e(w.get("role", ""))}</p><p>{e(w.get("note", ""))}</p></div></article>\n')
 
 
 def headline(p):
@@ -403,7 +403,7 @@ def pg_portfolio():
     chips = "\n".join(
         f'<button class="chip" type="button" data-filter="{a(k)}" aria-pressed="{"true" if k == "all" else "false"}">{e(l)}</button>'
         for k, l in [("all", "All")] + [(c["id"], c["label"]) for c in S["project_categories"]
-                                  if any(w["category"] == c["id"] for w in S["projects"])])
+                                  if any(w.get("category") == c["id"] for w in S["projects"])])
     h += f'''<section class="page-hero">
 <div class="wrap">
 <h1 class="reveal">{e(p["headline"])}</h1>

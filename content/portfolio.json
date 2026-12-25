@@ -8,31 +8,36 @@
       "title": "Prince Kissi ft. MOG Music: Guan Hwe Fo",
       "role": "Mixing and mastering",
       "note": "Mixed and mastered by UniqSonics.",
-      "video": "https://youtu.be/HdeVZRzOwLM"
+      "video": "https://youtu.be/HdeVZRzOwLM",
+      "category": "studio"
     },
     {
       "title": "Kwame Gyan: Beautiful One",
       "role": "Mixing and mastering",
       "note": "Mixed and mastered by UniqSonics.",
-      "video": "https://youtu.be/WXEg4kw8KtI"
+      "video": "https://youtu.be/WXEg4kw8KtI",
+      "category": "studio"
     },
     {
       "title": "Emmanuel Moore: The Real Me Yearn For",
       "role": "Mixing, mastering and full post-production",
       "note": "Full post-production, including vocal and instrumental overdubs and additional instrument playing.",
-      "video": "https://youtu.be/TJimJmkGiFw?si=yWfMRKQDEY1JynMO"
+      "video": "https://youtu.be/TJimJmkGiFw?si=yWfMRKQDEY1JynMO",
+      "category": "post"
     },
     {
       "title": "Church service",
       "role": "Broadcast mix",
       "note": "Broadcast mix for a church service.",
-      "video": "https://www.youtube.com/live/WRb9yk142uc"
+      "video": "https://www.youtube.com/live/WRb9yk142uc",
+      "category": "broadcast"
     },
     {
       "title": "Music concert",
       "role": "Broadcast mix",
       "note": "Broadcast mix for a music concert.",
-      "video": "https://www.youtube.com/live/2PaB0UbyHz8"
+      "video": "https://www.youtube.com/live/2PaB0UbyHz8",
+      "category": "broadcast"
     }
   ],
   "categories": [
