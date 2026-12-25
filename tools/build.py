@@ -6,6 +6,7 @@ Nothing here needs editing to change your words, photos or contact details.
 When the site is online, this runs automatically each time you save in the editor.
 """
 import json
+import urllib.parse
 import os
 import re
 import shutil
@@ -138,7 +139,7 @@ def header(page):
 def footer():
     links = "".join(f'<li><a href="{f}">{l}</a></li>' for f, l in NAV)
     soc = "".join(f'<li><a data-social="{k}" href="{a(v)}">{k.capitalize() if k != "tiktok" else "TikTok"}</a></li>'
-                  for k, v in SO.items() if v)
+                  for k, v in SO.items() if is_profile(v))
     soc = soc.replace(">Youtube<", ">YouTube<")
     return f'''</main>
 <footer class="site-footer">
@@ -155,8 +156,8 @@ def footer():
 <div>
 <h3>Get in touch</h3>
 <ul>
-<li><a data-wa="{DEFAULT_MSG}" href="https://wa.me/">WhatsApp</a></li>
-<li><a data-email href="mailto:"></a></li>
+<li><a data-wa="{DEFAULT_MSG}" href="{a(wa_url(C["whatsapp"]))}">WhatsApp</a></li>
+<li><a data-email href="mailto:{a(C["email"])}">{e(C["email"])}</a></li>
 {soc}
 </ul>
 </div>
@@ -164,7 +165,7 @@ def footer():
 <p class="legal">© {e(B["year"])} {e(B["full_name"])}. All rights reserved.</p>
 </div>
 </footer>
-<a class="fab" data-wa="{DEFAULT_MSG}" href="https://wa.me/" aria-label="Message on WhatsApp">{WA_IC}<span>WhatsApp</span></a>
+<a class="fab" data-wa="{DEFAULT_MSG}" href="{a(wa_url(C["whatsapp"]))}" aria-label="Message on WhatsApp">{WA_IC}<span>WhatsApp</span></a>
 <script src="assets/js/config.js"></script>
 <script src="assets/js/site.js"></script>
 </body>
@@ -424,63 +425,68 @@ def pg_portfolio():
     return h + cta(p) + footer()
 
 
+def is_profile(url):
+    # A bare platform homepage is not a profile, so it is left off the site.
+    return bool(re.sub(r"^https?://(www\.)?[^/]+/?", "", url or ""))
+
+
+def wa_url(number):
+    return f"https://wa.me/{number}?text=" + urllib.parse.quote(C.get("default_message", ""))
+
+
 def pg_contact():
     p = S["contact_page"]
     opts = "".join(f"<option>{e(sv['name'])}</option>" for sv in S["services"])
-    soc = "".join(f'<li><a data-social="{k}" href="{a(v)}">{"TikTok" if k == "tiktok" else "YouTube" if k == "youtube" else k.capitalize()}</a></li>'
-                  for k, v in SO.items() if v)
-    second = ""
+    numbers = [("WhatsApp", C["whatsapp"], "")]
     if C.get("whatsapp_second"):
-        second = (f'<p style="margin-top: var(--s-5)"><a class="btn btn-secondary" data-wa="{DEFAULT_MSG}" data-wa-number="second" href="https://wa.me/">'
-                  f'{WA_IC}Second WhatsApp line</a></p><p class="muted" style="margin-top: var(--s-3)">{pretty(C["whatsapp_second"])}</p>')
+        numbers.append(("Second line", C["whatsapp_second"], ' data-wa-number="second"'))
+    cards = ""
+    for i, (label, num, which) in enumerate(numbers):
+        note = '<p class="muted">Best for quotes, availability and quick questions.</p>' if i == 0 else ""
+        style = "btn-primary" if i == 0 else "btn-secondary"
+        cards += (f'<li class="card"><h3>{label}</h3>{note}<p class="value">{pretty(num)}</p><div class="card-actions">'
+                  f'<a class="btn {style}" data-wa="{DEFAULT_MSG}"{which} href="{a(wa_url(num))}">{WA_IC}Message<span class="sr"> {pretty(num)} on WhatsApp</span></a>'
+                  f'<a class="btn btn-secondary" href="tel:+{a(num)}">Call<span class="sr"> {pretty(num)}</span></a></div></li>\n')
+    if C.get("email"):
+        cards += (f'<li class="card"><h3>Email</h3><p class="value"><a data-email href="mailto:{a(C["email"])}">{e(C["email"])}</a></p></li>\n')
+    names = {"tiktok": "TikTok", "youtube": "YouTube"}
+    soc = "".join(f'<li><a data-social="{k}" href="{a(v)}">{names.get(k, k.capitalize())}</a></li>'
+                  for k, v in SO.items() if is_profile(v))
+    if soc:
+        cards += f'<li class="card"><h3>Follow the work</h3><ul class="social">{soc}</ul></li>\n'
+    req = '<span class="tag">(required)</span>'
+    opt = '<span class="tag">(optional)</span>'
     h = head(p["title"], p["description"]) + header("contact.html")
-    h += f'''<section class="page-hero">
+    h += f'''<section class="page-hero contact-hero">
 <div class="wrap">
-<h1 class="reveal">{e(p["headline"])}</h1>
-<p class="lede reveal">{e(p["intro"])}</p>
+<h1>{e(p["headline"])}</h1>
+<p class="lede">{e(p["intro"])}</p>
 </div>
 </section>
 
-<section class="section" style="padding-top: var(--s-6)">
-<div class="wrap split even">
-<div class="channels stack reveal">
-<div>
-<h3>WhatsApp</h3>
-<p class="muted" style="margin-bottom: var(--s-4)">Best for quotes, availability and quick questions.</p>
-<a class="btn btn-primary" data-wa="{DEFAULT_MSG}" href="https://wa.me/">{WA_IC}Message on WhatsApp</a>
-<p class="muted" style="margin-top: var(--s-3)">{pretty(C["whatsapp"])}</p>
-{second}
-</div>
-<div>
-<h3>Email</h3>
-<p><a data-email href="mailto:"></a></p>
-</div>
-<div>
-<h3>Follow the work</h3>
-<ul class="social">
-{soc}
-</ul>
-</div>
-</div>
-
-<form id="enquiry" class="enquiry reveal" novalidate>
+<section class="section contact">
+<div class="wrap contact-grid">
+<form id="enquiry" class="enquiry" novalidate aria-labelledby="enquiry-title">
+<h2 id="enquiry-title">Send an enquiry</h2>
+<p class="form-intro">Your details are turned into a WhatsApp message. Nothing is sent until you press send there.</p>
+<noscript><p>This form needs JavaScript. Please use the WhatsApp, call or email options on this page.</p></noscript>
 <div class="field">
-<label for="name">Your name</label>
+<label for="name">Your name {req}</label>
 <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error" aria-invalid="false" required>
 <p class="error" id="name-error"></p>
 </div>
 <div class="two">
 <div class="field">
-<label for="phone">Phone number <span class="muted" style="font-weight:400">(optional)</span></label>
+<label for="phone">Phone number {opt}</label>
 <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel">
 </div>
 <div class="field">
-<label for="date">Event or deadline date <span class="muted" style="font-weight:400">(optional)</span></label>
+<label for="date">Event or deadline {opt}</label>
 <input id="date" name="date" type="date">
 </div>
 </div>
 <div class="field">
-<label for="service">Service</label>
+<label for="service">Service {req}</label>
 <select id="service" name="service" aria-describedby="service-error" aria-invalid="false" required>
 <option value="">Choose a service</option>
 {opts}
@@ -489,14 +495,24 @@ def pg_contact():
 <p class="error" id="service-error"></p>
 </div>
 <div class="field">
-<label for="details">Project details</label>
+<label for="details">Project details {req}</label>
 <textarea id="details" name="details" aria-describedby="details-hint details-error" aria-invalid="false" required></textarea>
 <p class="hint" id="details-hint">Venue or studio, number of performers or tracks, and anything you already know you need.</p>
 <p class="error" id="details-error"></p>
 </div>
-<button class="btn btn-primary" type="submit">{WA_IC}Send on WhatsApp</button>
-<p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+<div class="send">
+<button class="btn btn-primary" type="submit">{WA_IC}Continue to WhatsApp</button>
+<button class="btn btn-secondary" type="button" id="send-email">Use email instead</button>
+</div>
+<p class="form-status" id="form-status" role="status"></p>
+<p><a class="link-arrow" id="wa-retry" target="_blank" rel="noopener" hidden>Open WhatsApp with my message</a></p>
 </form>
+
+<aside aria-labelledby="direct-title">
+<h2 id="direct-title">Reach us directly</h2>
+<ul class="cards">
+{cards}</ul>
+</aside>
 </div>
 </section>
 '''
