@@ -33,6 +33,14 @@ if (toggle && nav) {
     toggle.setAttribute("aria-expanded", String(open));
     toggle.textContent = open ? "Close" : "Menu";
   });
+  const close = () => {
+    nav.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.textContent = "Menu";
+  };
+  document.addEventListener("click", (e) => {
+    if (nav.classList.contains("open") && !toggle.contains(e.target) && (!nav.contains(e.target) || e.target.closest("a"))) close();
+  });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && nav.classList.contains("open")) {
       nav.classList.remove("open");
@@ -158,33 +166,59 @@ if (form) {
     });
   });
   const status = document.getElementById("form-status");
+  const retry = document.getElementById("wa-retry");
   const submit = form.querySelector('button[type="submit"]');
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
+  const now = new Date();
+  form.elements.date.min = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+  /* Returns the message text, or null after showing what needs fixing */
+  const compose = () => {
     let firstBad = null;
     Object.keys(rules).forEach((f) => {
       const msg = rules[f](form.elements[f].value);
       setError(f, msg);
       if (msg && !firstBad) firstBad = form.elements[f];
     });
-    if (firstBad) { firstBad.focus(); status.textContent = ""; return; }
+    status.textContent = "";
+    retry.hidden = true;
+    if (firstBad) {
+      firstBad.focus();
+      status.textContent = "Please fix the highlighted fields.";
+      return null;
+    }
     const d = Object.fromEntries(new FormData(form).entries());
-    const lines = [
+    return [
       "Hello UniqSonics Audio Consult,",
       "Name: " + d.name.trim(),
       d.phone && d.phone.trim() ? "Phone: " + d.phone.trim() : null,
       "Service: " + d.service,
       d.date ? "Date: " + d.date : null,
       "Details: " + d.details.trim(),
-    ].filter(Boolean);
-    const original = submit.textContent;
+    ].filter(Boolean).join("\n");
+  };
+
+  /* The form is never cleared, so nothing is lost if WhatsApp or email does not open */
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const text = compose();
+    if (!text) return;
+    const url = waLink(text);
     submit.disabled = true;
-    submit.textContent = "Opening WhatsApp…";
-    window.open(waLink(lines.join("\n")), "_blank", "noopener");
-    setTimeout(() => {
-      submit.disabled = false;
-      submit.textContent = original;
-      status.textContent = "WhatsApp should now be open with your message ready. Press send to finish.";
-    }, 900);
+    const win = window.open(url, "_blank");
+    if (win) win.opener = null;
+    retry.href = url;
+    retry.hidden = false;
+    status.textContent = win
+      ? "Your message is ready in WhatsApp but not sent yet. Press send there. If WhatsApp did not open, use the link below."
+      : "Your browser blocked the new window. Your details are still here. Use the link below to open WhatsApp.";
+    setTimeout(() => { submit.disabled = false; }, 900);
+  });
+
+  document.getElementById("send-email").addEventListener("click", () => {
+    const text = compose();
+    if (!text) return;
+    status.textContent = "Opening your email app. The message is not sent until you press send there. If nothing opens, email " + CONFIG.email + ".";
+    window.location.href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("Project enquiry: " + form.elements.service.value) +
+      "&body=" + encodeURIComponent(text);
   });
 }
