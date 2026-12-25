@@ -152,13 +152,14 @@ content:
           - name: category
             label: Type of work
             type: select
-            values:
-              - { value: live, label: Live sound }
-              - { value: studio, label: Mixing and mastering }
-              - { value: broadcast, label: Broadcast }
-              - { value: post, label: Post-production }
-              - { value: events, label: Events and rental }
-              - { value: consult, label: Consultancy }
+            options:
+              values:
+                - { value: live, label: Live sound }
+                - { value: studio, label: Mixing and mastering }
+                - { value: broadcast, label: Broadcast }
+                - { value: post, label: Post-production }
+                - { value: events, label: Events and rental }
+                - { value: consult, label: Consultancy }
           - { name: note, label: Short description, type: text }
           - { name: video, label: "YouTube link (optional, shows a video preview)", type: string }
           - { name: image, label: "Photo (with a video link, replaces the preview picture)", type: image }
